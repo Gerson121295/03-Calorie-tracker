@@ -1,16 +1,18 @@
-import { useMemo } from "react"
-import type { Activity } from "../types"
 import CalorieDisplay from "./CalorieDisplay"
+import { useActivity } from "../hook/useActivity"
+
+const CalorieTracker = () => {
+
+    //Obtener state y contadores de calorias del Context
+    const { 
+            caloriesConsumed,
+            caloriesBurned,
+            netCalories
+        } = useActivity();
 
 
-
-type CalorieTrackerProps = {
-    activities : Activity[]
-} 
-
-const CalorieTracker = ({activities}: CalorieTrackerProps) => {
-
-    //contadores
+    //contadores de calorias movidos a useProvider para que sea global el acceso
+/*    
     //const caloriesConsumedCalories = useMemo(() => , [activities])
     //useMemo permite memorizar el resultado de la funcion para no tener que recalcularlo cada vez que se renderiza el componente
     //con useMemo solo se recalcula cuando cambia activities
@@ -30,6 +32,7 @@ const CalorieTracker = ({activities}: CalorieTrackerProps) => {
         caloriesConsumed - caloriesBurned
         , [activities]) //dependencias de useMemo
     //, [caloriesConsumed, caloriesBurned]) //dependencias de useMemo
+*/
 
   return (
     <>

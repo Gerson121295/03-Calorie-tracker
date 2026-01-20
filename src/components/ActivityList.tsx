@@ -1,29 +1,12 @@
-import { useMemo } from "react"
-import type { Activity } from "../types"
-import { categories } from "../data/categories"
 import { PencilSquareIcon, XCircleIcon } from "@heroicons/react/16/solid"
-import type { ActivityActions } from "../reducer/activity-reducer"
+import { useActivity } from "../hook/useActivity"
 
-
-type ActivityListProps = {
-  activities:Activity[],
-  dispatch: React.Dispatch<ActivityActions>
-  //dispatch?: React.ActionDispatch<[action: ActivityActions]>
-}
-
-const ActivityList = ({activities, dispatch} : ActivityListProps) => {
+const ActivityList = () => {
   
-  //useMemo memoriza el resultado de una funcion para no tener que volver a calcularlo en cada renderizado
-  const categoryName = useMemo(() => //categoryName se ejecuta solo cuando activities cambia
-  (category: Activity['category'] ) => //funcion que recibe el id de la categoria y devuelve el nombre
-    categories.map(cat => cat.id === category ? cat.name : '') //recorre categories y busca y si esta trae el nombre de la categoria del id que recibe
-  , [activities] //dependencia de useMemo
-  )
+  //Obtener state y dispatch del Context
+  const { state, dispatch, categoryName, isEmptyActivities } = useActivity();
+  const { activities } = state;//desestructuracion para obtener activities del state
 
-  //valida si ya hay actividades
-  //const isEmptyActivities = useMemo(() => VALIDACION , [activities])
-  const isEmptyActivities = useMemo(() => activities.length === 0, [activities])
-  
   return (
     <>
       <h2 className="text-4xl font-bold text-slate-600 text-center">

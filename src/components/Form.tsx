@@ -2,13 +2,7 @@ import { useEffect, useState, type ChangeEvent} from "react"
 import {v4 as uuidv4 } from 'uuid'
 import { categories } from "../data/categories"
 import type { Activity } from "../types"
-import type { ActivityActions, ActivityState } from "../reducer/activity-reducer"
-
-
-type FormProps = {
-    dispatch: React.Dispatch<ActivityActions>,
-    state: ActivityState
-}
+import { useActivity } from "../hook/useActivity"
 
 const initialState : Activity = {
     id: uuidv4(), //uuidv4 genera un id automatico -Instalar: npm i uuid 
@@ -17,7 +11,9 @@ const initialState : Activity = {
     calories: 0
     }
 
-const Form = ({dispatch, state} : FormProps) => {
+const Form = () => {
+
+    const { state, dispatch } = useActivity();
 
     const [activity, setActivity] = useState<Activity>(initialState)
 
@@ -31,18 +27,14 @@ const Form = ({dispatch, state} : FormProps) => {
         const selectedActivity = state.activities.find(stateActivity => stateActivity.id === state.activeId)
         if (selectedActivity)
         setActivity(selectedActivity) 
-    
-} 
-}, [state.activeId]); //se ejecuta cuando cambia el activeId en el state
+        } 
+    }, [state.activeId]); //se ejecuta cuando cambia el activeId en el state
  
-
-
     //const handleChange = (e: React.ChangeEvent<HTMLSelectElement> | React.ChangeEvent<HTMLInputElement>  ) => {
     const handleChange = (e: ChangeEvent<HTMLSelectElement> | ChangeEvent<HTMLInputElement>  ) => { //se importa  ChangeEvent  de react para evitar escribir: React. antes del  ChangeEvent 
         
         //verifica que el campo en el cual se escribe sea tipo Number
         const isNumberField = ['category', 'calories'].includes(e.target.id)
-
 
         setActivity({
             ...activity, //guarda una copia de lo anterior
@@ -69,7 +61,6 @@ const Form = ({dispatch, state} : FormProps) => {
         }
         )
     }
-
 
   return (
     <form
